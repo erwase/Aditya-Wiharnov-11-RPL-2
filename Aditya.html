@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Pendaftaran</title>
+  <style>
+    /* Reset sederhana */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: skyblue;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #555;
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    form input:focus, form textarea:focus {
+      border-color: #74b9ff;
+      box-shadow: 0 0 5px rgba(116,185,255,0.7);
+    }
+
+    button {
+      width: 48%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    button[type="submit"] {
+      background: #00b894;
+      color: white;
+    }
+
+    button[type="reset"] {
+      background: #d63031;
+      color: white;
+    }
+
+    button:hover {
+      opacity: 0.9;
+      transform: scale(1.03);
+    }
+
+    #hasil {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #f1f2f6;
+      box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    #hasil h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #2d3436;
+    }
+
+    #hasil ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    #hasil li {
+      margin: 8px 0;
+      font-size: 15px;
+    }
+
+    #hasil b {
+      color: #0984e3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Formulir Pendaftaran Sekolah</h1>
+
+    <form id="formPendaftaran">
+      <label for="nama">Nama Anda</label>
+      <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" required>
+
+      <label for="umur">Umur Anda</label>
+      <input type="number" id="umur" name="umur" placeholder="Masukkan umur" min="1" max="120" required>
+
+      <label for="alamat">Alamat Anda</label>
+      <textarea id="alamat" name="alamat" placeholder="Tulis alamat lengkap" rows="3" required></textarea>
+
+      <label for="hp">Nomor HP Anda</label>
+      <input type="tel" id="hp" name="hp" placeholder="+62" required>
+      
+      <label for="NIK"">NIK Dan NIS Anda</label>
+      <textarea id="NIK" name="NIK" placeholder="Isi NIK Dan NIS" rows="3" required></textarea>
+
+      <div style="display:flex; justify-content: space-between; margin-top: 10px;">
+        <button type="submit">Kirim</button>
+        <button type="reset" id="btnReset">Reset</button>
+      </div>
+    </form>
+
+    <div id="hasil" hidden>
+      <h2>Data Pribadi</h2>
+      <ul id="daftarHasil"></ul>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('formPendaftaran');
+    const hasil = document.getElementById('hasil');
+    const daftarHasil = document.getElementById('daftarHasil');
+    const btnReset = document.getElementById('btnReset');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const fd = new FormData(form);
+
+      daftarHasil.innerHTML = `
+        <li><b>Nama</b> ${fd.get('nama')}</li>
+        <li><b>Umur</b> ${fd.get('umur')}</li>
+        <li><b>Alamat</b> ${fd.get('alamat')}</li>
+        <li><b>Nomor HP</b> ${fd.get('hp')}</li>
+        <li><b>NIK Dan NIS</b> ${fd.get('nik')}</li>
+      `;
+      hasil.hidden = false;
+    });
+
+    btnReset.addEventListener('click', function () {
+      hasil.hidden = true;
+      daftarHasil.innerHTML = '';
+    });
+  </script>
+
+</body>
+</html>
